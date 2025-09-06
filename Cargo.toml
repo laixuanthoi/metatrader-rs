@@ -1,0 +1,79 @@
+[package]
+name = "metatrader5-rs"
+version = "0.1.0"
+edition = "2021"
+authors = ["Your Name <your.email@example.com>"]
+description = "Rust library for MetaTrader5 integration with Python bindings"
+keywords = ["trading", "metatrader5", "mt5", "finance", "forex"]
+categories = ["api-bindings", "finance"]
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/yourusername/metatrader5-rs"
+documentation = "https://docs.rs/metatrader5-rs"
+
+[lib]
+name = "metatrader5_rs"
+path = "src/lib.rs"
+
+[[bin]]
+name = "mt5_demo"
+path = "src/main.rs"
+
+[dependencies]
+pyo3 = { version = "0.22", features = ["auto-initialize"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+chrono = { version = "0.4", features = ["serde"] }
+tokio = { version = "1.0", features = ["full"] }
+anyhow = "1.0"
+thiserror = "1.0"
+
+# MT5 Performance Test Binaries
+[[bin]]
+name = "performance_ticks"
+path = "tests/performance_ticks.rs"
+
+[[bin]]
+name = "performance_rates"
+path = "tests/performance_rates.rs"
+
+[[bin]]
+name = "bottleneck_analyzer"
+path = "tests/bottleneck_analyzer.rs"
+
+[[bin]]
+name = "stress_test"
+path = "tests/stress_test.rs"
+
+[[bin]]
+name = "test_orders"
+path = "tests/test_orders.rs"
+
+[[bin]]
+name = "test_positions"
+path = "tests/test_positions.rs"
+
+[[bin]]
+name = "test_trade_lifecycle"
+path = "tests/test_trade_lifecycle.rs"
+
+[[bin]]
+name = "account_diagnostics"
+path = "tests/account_diagnostics.rs"
+
+[[bin]]
+name = "test_trade_lifecycle_async"
+path = "tests/test_trade_lifecycle_async.rs"
+
+[[bin]]
+name = "test_close_all_positions_async"
+path = "tests/test_close_all_positions_async.rs"
+
+[[bin]]
+name = "test_open_bulk_positions_async"
+path = "tests/test_open_bulk_positions_async.rs"
+
+[[bin]]
+name = "test_fire_and_forget_async"
+path = "tests/test_fire_and_forget_async.rs"
+
+[dev-dependencies]
